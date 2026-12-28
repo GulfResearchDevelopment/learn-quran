@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تعلّم واحفظ القرآن الكريم</title>
+<meta name="claude:search" content="Free Arabic Quran memorization app: a 604-page Madani mushaf that listens to the reader through the microphone, reveals hidden words as they are recited and marks wrong, missed and added words in red. It guides new memorization step by step with fading words, runs a short daily quiz and shows similar ayahs. It has voice search, tafsir, bookmarks, a mistake log a spaced review plan and an offline qibla finder that works from GPS, compass, sun or pole star. تسميع القرآن وكشف أخطاء الحفظ، مثل ترتيل.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1d3c8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <nav id="nav" aria-label="الأقسام">
+    <button data-v="read"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Zm0 0v14"/></svg>المصحف</button>
+    <button data-v="index"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>الفهرس</button>
+    <button data-v="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4m-6 8 2 2 4-4"/></svg>خطتي</button>
+    <button data-v="log"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Zm0 6v5m0 2.4v.1"/></svg>أخطائي</button>
+    <button data-v="qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>القبلة</button>
+    <button data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>الضبط</button>
+  </nav>
+  <main id="read">
+    <header id="bar">
+      <button id="where" title="انتقل"><b id="wS"></b><span id="wP"></span></button>
+      <button class="ib" id="hide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="m4 20 16-16"/></svg><span>إخفاء الآيات</span></button>
+      <button class="ib" id="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2m-16 0h3v6H5a1 1 0 0 1-1-1v-5Zm16 0h-3v6h2a1 1 0 0 0 1-1v-5Z"/></svg><span>استماع</span></button>
+    </header>
+    <div id="pager"><p id="boot">جارٍ فتح المصحف…</p></div>
+    <button class="turn" id="nx" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="turn" id="pv" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div id="dock">
+      <div id="live" hidden><span id="lt"></span><span id="le"></span></div>
+      <button id="hint" class="sm" hidden>تلميح</button>
+      <button id="mic"><i id="lvl"></i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg><b>ابدأ التسميع</b></button>
+      <button id="range" class="sm"></button>
+    </div>
+    <div id="player" hidden></div>
+  </main>
+  <aside id="side"></aside>
+</div>
+<div id="sheet" hidden><div id="sbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="js/magnetic.js"></script>
+<script src="js/qibla.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
